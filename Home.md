@@ -11,3 +11,4 @@ More specifically, this module allow you to resell Scaleway servers, without man
 ## Future work:
 * Possibility to customize servers;
 * Images manipulating (backup, clone interlinking, s.a);
+* Creating of a cron job to automatically update available images;
