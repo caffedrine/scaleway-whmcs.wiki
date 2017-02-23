@@ -86,9 +86,9 @@ PS2: The module works even with this field empty and the server would then be ac
 
 2.4 Now you'll have to go to "Custom Fields" Tab:
 
-Create three custom fields with exactly the following configuration:
+Create custom fields with exactly the following configuration:
 
-![](https://s24.postimg.org/kmaexh0jp/image.png)
+![](https://s4.postimg.org/8bgbpn51p/image.png)
 
 PS: This is important, please make sure you filled custom fields with **EXACTLY SAME NAME**.
 
