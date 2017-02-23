@@ -3,10 +3,10 @@
 More specifically, this module allow you to resell Scaleway servers, without manually work!
 
 ## Current features:
-* Works for servers located on Paris, as it was only location when first written module;
+* Works for servers located on Paris or Amsterdam; city is chosen when order;
 * Create the desired server automatically via Scaleway APIs;
 * No external dependencies;
-* Remove SSH Key from servers created and a password is set (tested on Debian only);
+* Remove SSH Key from servers created and a password is set (tested on Debian and Ubuntu);
 
 ## Future work:
 * Possibility to customize servers;
