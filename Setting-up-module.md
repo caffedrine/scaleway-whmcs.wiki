@@ -96,7 +96,7 @@ The fields are:
 	Field type	: Text Box
 	Description	:
 	Validation	:
-	Select Opt. :
+	Select Op. 	:
 	Marks		: Admin Only, Show on Invoice	
 	```
 
@@ -107,7 +107,7 @@ The fields are:
 	Field type	: Text Box
 	Description	:
 	Validation	:
-	Select Opt. :
+	Select Op. 	:
 	Marks		: Admin Only	
 	```
   3. **Operating system** - OS image choosen by user to be installed
@@ -117,7 +117,7 @@ The fields are:
 	Field type	: Drop Down
 	Description	: Pick up an available operating system from the list
 	Validation	:
-	Select Opt. : *** 
+	Select Op.	: <<check bellow>> 
 	Marks		: Required field, Show on order form, Show on invoice
 	```
 
