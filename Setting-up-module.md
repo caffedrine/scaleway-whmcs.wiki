@@ -146,12 +146,45 @@ X86_64:
 Ubuntu Precise (12.04),Ubuntu Trusty (14.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Xenial (16.04 latest),Cozy Cloud (beta),Webmin 1.820,Image Builder 1.4.3,Docker 1.12.2,Docker 1.12.1,Cozy Cloud,LEMP - Nginx+PHP+MySQL,Mattermost 3,CentOS 7 (beta),Dokku,GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
 ```
 
-Shortly, you need a list with all *images names* available on Scaleway. In order to do this, you'll have to add a product (you just created above) to a test client. Then go to Products/Services and you'll have something like this:
+Shortly, you need a list with all *images names* available on Scaleway. 
 
-![](https://s28.postimg.org/cqinie31p/image.png)
+To get that damn list, you have to choose one of the following two options:
 
-And then use the buttons shown by red border.
+  * #### Option 1
+	Save the current progresby clicking on *Save Changes* button. Now, place a new order on a test user and make sure you assign this product you just created!
+	Then go to on *Test User* >> *Products/Services* tab and you'll have something like this:
+	![](https://s28.postimg.org/cqinie31p/image.png)
 
-The result will be provided as an error module but this is fine!
+	And then use the buttons shown by red border. Use **GetARMimgsList** if you filled *Commercial type* as ARM or the other one if you choosed *x86_64* on *Commercial type*.
 
-Now copy that list (without last comma) and paste on the "Operating system" custom field you've just created at step 2.4
+	The result will be provided as an error module but this is fine!
+
+	Now copy that list (without last comma) and paste it on the "Operating system" custom field you've just created.
+
+  * #### Option 2
+  	If you are familliar with PHP, you can use classes **ScalewayApi** and **ScalewayImages** from *scaleway.php* and manually fetch images. It should be something like this:
+	
+	```php
+	$imgHandler = new ScalewayImages("scaleway_api_access_token", "location:par1/ams1");
+	if( $imgHandler->getImagesByArch("x86_64 or arm") )
+	{
+		$imgHandler->images = $imgHandler->remove_duplicates($imgHandler->images);
+
+        $images_concat = "";
+        foreach ($imgHandler->images as $img)
+            $images_concat .= $img["name"] . ",";
+		
+		echo $images_concat;
+	}
+	else
+	{
+		echo "Error: " . $imgHandler->queryInfo;
+	}
+	```
+	
+	Now copy that list (without last comma) and paste it on the "Operating system" custom field you've just created.
+		
+	
+## 5. Finish
+
+Now you can displicate this product newly created and change only required fields for the other products you may want to add!
