@@ -110,22 +110,29 @@ The fields are:
 	Select Op. 	:
 	Marks		: Admin Only	
 	```
-  3. **Operating system** - OS image choosen by user to be installed
+  3. **Operating system** - This field allows clients to select desired server OS distribution. For now, that field have to be updated manually and periodically as Scaleway may add/remove old/new distributions.
 	
 	```
 	Field name	: Operating system
 	Field type	: Drop Down
 	Description	: Pick up an available operating system from the list
 	Validation	:
-	Select Op.	: <<check bellow>> 
+	Select Op.	: << check bellow >> 
+	Marks		: Required field, Show on order form, Show on invoice
+	```
+	
+  4. **Location** - Let user select the server location (currently Paris or Amsterdam)
+	
+	```
+	Field name	: Location
+	Field type	: Drop Down
+	Description	: Choose one of the available locations
+	Validation	:
+	Select Op.	: Paris,Amsterdam
 	Marks		: Required field, Show on order form, Show on invoice
 	```
 
-The "Operating system" field allow client to select desired server distribution. For now, that field have to be updated manually, periodically as Scaleway may add/remove new/old distributions.
-
-You may wonder where to pick options for dropdown menu.
-
-I will explain later, for now fill with the following distributions (updated 2017-01-20), based on architecture you selected on step 2.3 (given by commercial type):
+\*\* The third custom field (*Operating system*) is a little bit tricky! This should be filled with a list of available Images that can be choosen by user! The list should look something like the following (updated 2017-01-20)
 
 ARM:
 
@@ -139,13 +146,7 @@ X86_64:
 Ubuntu Precise (12.04),Ubuntu Trusty (14.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Xenial (16.04 latest),Cozy Cloud (beta),Webmin 1.820,Image Builder 1.4.3,Docker 1.12.2,Docker 1.12.1,Cozy Cloud,LEMP - Nginx+PHP+MySQL,Mattermost 3,CentOS 7 (beta),Dokku,GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
 ```
 
-EDIT: Bug solved! Now you can fetch full list!
-
-Now you should be done!
-
-## How to fetch distributions list?
-
-In order to do this, you'll have to add a product (you just created above) to a test client. Then go to Products/Services and you'll have something like this:
+Shortly, you need a list with all *images names* available on Scaleway. In order to do this, you'll have to add a product (you just created above) to a test client. Then go to Products/Services and you'll have something like this:
 
 ![](https://s28.postimg.org/cqinie31p/image.png)
 
