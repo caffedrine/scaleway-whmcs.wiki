@@ -90,6 +90,7 @@ PS: This is important, please make sure you filled custom fields with **EXACTLY 
 The fields are:
 
   1. **Server ID** - used to identify scaleway server.
+	
 	```
 	Field name	: Server ID
 	Field type	: Text Box
@@ -100,6 +101,7 @@ The fields are:
 	```
 
   2. **Root password updated** - used to check wheter root password was set or not
+	
 	```
 	Field name	: Root password updated
 	Field type	: Text Box
@@ -109,6 +111,7 @@ The fields are:
 	Marks		: Admin Only	
 	```
   3. **Operating system** - OS image choosen by user to be installed
+	
 	```
 	Field name	: Operating system
 	Field type	: Drop Down
@@ -125,11 +128,13 @@ You may wonder where to pick options for dropdown menu.
 I will explain later, for now fill with the following distributions (updated 2017-01-20), based on architecture you selected on step 2.3 (given by commercial type):
 
 ARM:
+
 ```
 Ubuntu Xenial (16.04 latest),Ubuntu Precise (12.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Trusty (14.04),Cozy Cloud (beta),Webmin 1.820,Docker 1.12.2,Image Builder 1.4.3,Docker 1.12.1,Archlinux,Cozy Cloud,LEMP - Nginx+PHP+MySQL,CentOS 7 (beta),GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
 ```
 
 X86_64: 
+
 ```
 Ubuntu Precise (12.04),Ubuntu Trusty (14.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Xenial (16.04 latest),Cozy Cloud (beta),Webmin 1.820,Image Builder 1.4.3,Docker 1.12.2,Docker 1.12.1,Cozy Cloud,LEMP - Nginx+PHP+MySQL,Mattermost 3,CentOS 7 (beta),Dokku,GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
 ```
