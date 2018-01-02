@@ -173,7 +173,6 @@ To get that damn list, you have to choose one of the following two options:
         $images_concat = "";
         foreach ($imgHandler->images as $img)
             $images_concat .= $img["name"] . ",";
-		
 		echo $images_concat;
 	}
 	else
