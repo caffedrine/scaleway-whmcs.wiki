@@ -1,96 +1,122 @@
-### 1. Download files from GitHub and upload them to **whmcs_root/modules/servers/scaleway**
+## 1. Download files
+
+Place files from Github under directory **WHMCS_ROOT/modules/servers/scaleway**
 
 At the end, that directory should look like the following: 
 
 ![Scaleway WHMCS](https://s27.postimg.org/ymecoimkj/image.png)
 
-### 2. WHMCS Configurations
-===================================
+The following 2 steps are applicable for just one product/service! You'll have to repeat steps 2 and 3 for every configuration you want to provide to your clients. This mean thet a new product should be created for each server configuration you want provide.
+
+## 2. WHMCS Product Configuration
 
 Now you have to configure the module inside your WHMCS Admin Panel. 
 
-2.1. Go to **Setup >> Product/Services >> Product/Services >> Create a New Product** and select the following:
+2.1. Go to **Setup** >> **Product/Services** >> **Product/Services** >> **Create a New Product** and make sure the following option are selected:
 
 > Product Type: Dedicated/VPS Server
-
 > Product Group: Anything you wants
-
 > Product Name : Name  // this is visible to clients.
 
 **then "Continue"**.
 
-2.2. Go to tab "Module Settings".
 
-2.3. Now we'll have to complete the following 5 fields:
+## 3. WHMCS Module configuration
 
+Under newly created product, go the tab **Module Settings** and complete the fields in order to finish module configuration. The fields *Token*, *Commercial type*, *Admin username* and *Scaleway SSH Key* are mandatory! The 
 
-**Token** field: 
-----------------------------------------
-This field should be filled with the secret token provided by Scaleway. This is used to grant access to APIs.
+  * ## A. Token
+	This field should be filled with the secret token provided by Scaleway. This is used to grant access to APIs in order to manage cloud servers. You'll find it at: https://cloud.scaleway.com/#/credentials?zoneId=par1 . If the table is empty, then create a new one by clicking on the "Create new token" button. It should have the following format: *xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx*
 
-You'll find it at: https://cloud.scaleway.com/#/credentials?zoneId=par1
+  * ## B. Commercial type
+	This is a dropdown menu with the following options:
 
-It the table is empty, then create a new one by clicking on the "Create new token" button.
+	``` 
+	'C1'   => 'C1   - ARM_4DC_2GB',
+	'C2S'  => 'C2S  - x86_4DC_8GB',    //Dedicated Servers
+	'C2M'  => 'C2M  - x86_8DC_16GB',
+	'C2L'  => 'C2L  - x86_8DC_32GB',
+	'VC1S' => 'VC1S - x86_2SC_2GB',  //VPS Servers
+	'VC1M' => 'VC1M - x86_4SC_4GB',
+	'VC1L' => 'VC1L - x86_6SC_8GB',
+	``` 
+	These options are provided by Scaleway on their control panel, just look at the names:
 
-It should have the following format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+	![](https://s24.postimg.org/8k52dvhz9/image.png)
 
+	!!! You'll have to create a new product for every Server type you want to provide to your clients.
 
-**Commercial type** field:
-----------------------------------------
-This is a dropdown menu with the following options:
->             'C1' => 'C1 - ARM_4DC_2GB',
->             'C2S' => 'C2S - x86_4DC_8GB',    //Dedicated Servers
->             'C2M' => 'C2M - x86_8DC_16GB',
->             'C2L' => 'C2L - x86_8DC_32GB',
->             'VC1S' => 'VC1S - x86_2SC_2GB',  //VPS Servers
->             'VC1M' => 'VC1M - x86_4SC_4GB',
->             'VC1L' => 'VC1L - x86_6SC_8GB',
+  * ## C. Admin username
+	In order to update data inside WHMCS Panel, the module require the username of an active with full privileges administrator (Check WHMCS API docs if you want to understand more). So, fill this field with an active WHMCS administrator nickname. If you are the administrator, use the one used to log in.
 
-Those are provided by Scaleway:
+  * ## D. IPv6
+	Check this if you want to enable IPv6 on the selected product.
+	PS: Check Scaleway to see if it is supported for selected Commercial Type choosen.
 
-![](https://s24.postimg.org/8k52dvhz9/image.png)
+  * ## Scaleway SSH Key (Putty format [.ppk])
+	This field should be filled in the following format:
 
-Please note that you'll have to create a new product for every Server type you and to provide.
+	```
+	PuTTY-User-Key-File-2: ssh-rsa
+	Encryption: none
+	Comment: ScaleWay
+	Public-Lines: 6
+	AAAAB3NzaC1yc2EAAAABJQAAAQEAzacjaGdQVnmuNDNtGI8xT+xGAHb
+	.........................................................
+	1fIKv9JwqKZwyBc3oDDvnjq4IBDFuszNOlricjNWMpL4JAeEZQ==
+	Private-Lines: 14
+	AAABACFZX7AQwPkODdzhgu2f4DmlUco5caNyHFNpuwHvfFaB/eVRToEE9
+	..........................................................
+	L/s2xmUkxcxyop+MmKAn/nTm1k4NO3cZa9S3O9QYuYglCA==
+	Private-MAC: affe529e88b4b974cc6ee321737fd47c7208c720`
+	```
 
-**Admin username** field:
-----------------------------------------
-In order to update data inside WHMCS Panel, the module require the username of an active with full privileges administrator (Check WHMCS API docs if you want to understand more). So, fill this field with an active administrator nickname.
+	What is this field for? As you may know, the new servers created by Scaleway does not have a root password set; so you can only login with a SSH Key, actually this is the SAME ssh key. Assuming that you want to resell this server, you may not want to create all servers with same SSH key then send same SSH Key to different clients. So, this script login to server, remove old SSH Key and setup a new random password. This option should work on all Debian based distributions. I have not tested for the others...
 
-**IPv6** field:
-----------------------------------------
-Check this if you want to enable IPv6 on the selected product.
-PS: Check Scaleway to see if it is supported for selected Commercial Type desired.
+	**PS:** The key should be set on Scaleway control panel too. Otherwise it will not work.
 
-**Scaleway SSH Key (Putty format [.ppk])** field:
-----------------------------------------
-This field should be filled in the following format:
+	**PS2:** ** The module works even with this field empty and the server would then be accessible via SSH key you set on Scaleway credentials section.
 
-> `PuTTY-User-Key-File-2: ssh-rsa
-> Encryption: none
-> Comment: ScaleWay
-> Public-Lines: 6
-> AAAAB3NzaC1yc2EAAAABJQAAAQEAzacjaGdQVnmuNDNtGI8xT+xGAHb
-> .........................................................
-> 1fIKv9JwqKZwyBc3oDDvnjq4IBDFuszNOlricjNWMpL4JAeEZQ==
-> Private-Lines: 14
-> AAABACFZX7AQwPkODdzhgu2f4DmlUco5caNyHFNpuwHvfFaB/eVRToEE9
-> ..........................................................
-> L/s2xmUkxcxyop+MmKAn/nTm1k4NO3cZa9S3O9QYuYglCA==
-> Private-MAC: affe529e88b4b974cc6ee321737fd47c7208c720`
+	At this point save settings and go to the tab **Custom fields**
 
-What is this field for? As you may know, the new servers created by Scaleway does not have a root password set; so you can only login with a SSH Key, actually this is the SAME ssh key. Assuming that you want to resell this server, you may not want to create all servers with same SSH key then send same SSH Key to different clients. So, this script login to server, remove old SSH Key and setup a new random password. This option should work on all Debian based distributions. I have not tested for the others...
+## 4. Product custom fields
 
-PS: The key should be set on Scaleway control panel too. Otherwise it will not work.
-
-PS2: The module works even with this field empty and the server would then be accessible via SSH key you set on Scaleway credentials section.
-
-2.4 Now you'll have to go to "Custom Fields" Tab:
-
-Create custom fields with exactly the following configuration:
+Create 4 custom fields with *exactly* the same configuration as the following:
 
 ![](https://s4.postimg.org/8bgbpn51p/image.png)
 
 PS: This is important, please make sure you filled custom fields with **EXACTLY SAME NAME**.
+
+The fields are:
+
+  1. **Server ID** - used to identify scaleway server.
+	```
+	Field name	: Server ID
+	Field type	: Text Box
+	Description	:
+	Validation	:
+	Select Opt. :
+	Marks		: Admin Only, Show on Invoice	
+	```
+
+  2. **Root password updated** - used to check wheter root password was set or not
+	```
+	Field name	: Root password updated
+	Field type	: Text Box
+	Description	:
+	Validation	:
+	Select Opt. :
+	Marks		: Admin Only	
+	```
+  3. **Operating system** - OS image choosen by user to be installed
+	```
+	Field name	: Operating system
+	Field type	: Drop Down
+	Description	: Pick up an available operating system from the list
+	Validation	:
+	Select Opt. : *** 
+	Marks		: Required field, Show on order form, Show on invoice
+	```
 
 The "Operating system" field allow client to select desired server distribution. For now, that field have to be updated manually, periodically as Scaleway may add/remove new/old distributions.
 
@@ -99,10 +125,14 @@ You may wonder where to pick options for dropdown menu.
 I will explain later, for now fill with the following distributions (updated 2017-01-20), based on architecture you selected on step 2.3 (given by commercial type):
 
 ARM:
-`Ubuntu Xenial (16.04 latest),Ubuntu Precise (12.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Trusty (14.04),Cozy Cloud (beta),Webmin 1.820,Docker 1.12.2,Image Builder 1.4.3,Docker 1.12.1,Archlinux,Cozy Cloud,LEMP - Nginx+PHP+MySQL,CentOS 7 (beta),GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN`
+```
+Ubuntu Xenial (16.04 latest),Ubuntu Precise (12.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Trusty (14.04),Cozy Cloud (beta),Webmin 1.820,Docker 1.12.2,Image Builder 1.4.3,Docker 1.12.1,Archlinux,Cozy Cloud,LEMP - Nginx+PHP+MySQL,CentOS 7 (beta),GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
+```
 
 X86_64: 
-`Ubuntu Precise (12.04),Ubuntu Trusty (14.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Xenial (16.04 latest),Cozy Cloud (beta),Webmin 1.820,Image Builder 1.4.3,Docker 1.12.2,Docker 1.12.1,Cozy Cloud,LEMP - Nginx+PHP+MySQL,Mattermost 3,CentOS 7 (beta),Dokku,GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN`
+```
+Ubuntu Precise (12.04),Ubuntu Trusty (14.04),Ubuntu Yakkety (16.10 latest),Ubuntu Wily (15.10),Ubuntu Xenial (16.04 latest),Cozy Cloud (beta),Webmin 1.820,Image Builder 1.4.3,Docker 1.12.2,Docker 1.12.1,Cozy Cloud,LEMP - Nginx+PHP+MySQL,Mattermost 3,CentOS 7 (beta),Dokku,GOGS 0.9.13,Docker 1.11.1,Docker 1.10.0,Prestashop 1.6.1.5,OpenVPN
+```
 
 EDIT: Bug solved! Now you can fetch full list!
 
